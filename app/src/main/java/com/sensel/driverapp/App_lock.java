@@ -13,11 +13,13 @@ import android.widget.Toast;
 public class App_lock extends Activity {
    public static boolean isopened=false;
     public static String applockPassword="Sensel12345";
+    private Object backInvokedCallback;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.app_lock);
+        backInvokedCallback = BackPressHelper.register(this, this::onBackPressed);
 
         Button ok_button=(Button) findViewById(R.id.submit);
         final EditText password=(EditText) findViewById(R.id.text);
@@ -56,6 +58,8 @@ public class App_lock extends Activity {
    @Override
     public void onDestroy()
     {
+        BackPressHelper.unregister(this, backInvokedCallback);
+        backInvokedCallback = null;
         //stopService(new Intent(this, SaveMyAppsService.class));
         super.onDestroy();
        /*  if(android.os.Build.VERSION.SDK_INT >= 21)

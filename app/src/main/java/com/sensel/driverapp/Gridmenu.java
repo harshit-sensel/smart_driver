@@ -34,6 +34,7 @@ import android.view.MenuItem;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ContextThemeWrapper;
@@ -227,6 +228,13 @@ public class Gridmenu extends AppCompatActivity {
                 gridView.setAdapter(new CustomAndroidGridViewAdapter(Gridmenu.this, getApplicationContext(), gridViewStrings, gridViewImages));
         } else
             gridView.setAdapter(new CustomAndroidGridViewAdapter(Gridmenu.this, getApplicationContext(), gridViewStrings, gridViewImages));
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showExitConfirmationDialog();
+            }
+        });
 
         //Start Notification service
 
@@ -659,8 +667,7 @@ public class Gridmenu extends AppCompatActivity {
         });
     }
 
-    @Override
-    public void onBackPressed() {
+    private void showExitConfirmationDialog() {
         final AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
                 new ContextThemeWrapper(Gridmenu.this, android.R.style.Theme_Holo_Light_Dialog));
         alertDialogBuilder.setTitle("Close Application");

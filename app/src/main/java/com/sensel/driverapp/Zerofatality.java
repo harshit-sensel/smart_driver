@@ -1,5 +1,6 @@
 package com.sensel.driverapp;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ContextThemeWrapper;
@@ -107,6 +108,13 @@ public class Zerofatality extends AppCompatActivity {
         }
         getSupportActionBar().setDisplayShowHomeEnabled(true);
         getSupportActionBar().setTitle(check_type.toUpperCase());
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showAlertDialog();
+            }
+        });
 
         if(isNetworkAvailable()){
             final ProgressDialog progressDialog = new ProgressDialog(Zerofatality.this);
@@ -286,11 +294,6 @@ public class Zerofatality extends AppCompatActivity {
 
 
 
-
-    @Override
-    public void onBackPressed() {
-        showAlertDialog();
-    }
 
     public void showAlertDialog() {
         final Dialog dialog = new Dialog(this);

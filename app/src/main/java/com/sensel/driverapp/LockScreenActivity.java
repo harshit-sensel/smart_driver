@@ -76,6 +76,7 @@ import java.util.concurrent.TimeUnit;
 
 
 public class LockScreenActivity extends Activity {
+    private Object backInvokedCallback;
     WebView myWebView;
     public final String WSDL_TARGET_NAMESPACE = "http://tempuri.org/";
     int hr = 0, min = 0, chr = 0, cmin = 0, dec_h = 0, decimal_min = 0, cdec_h = 0, cdecimal_min = 0;
@@ -167,6 +168,7 @@ public class LockScreenActivity extends Activity {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setContentView(R.layout.lockscreen);
+        backInvokedCallback = BackPressHelper.register(this, this::onBackPressed);
         //get all selected parking spot
         parklocation = (TextView) findViewById(R.id.parklocation);
         lockScreenParkingSpots = new ArrayList<>();
@@ -1197,6 +1199,8 @@ public class LockScreenActivity extends Activity {
 
     @Override
     public void onDestroy() {
+        BackPressHelper.unregister(this, backInvokedCallback);
+        backInvokedCallback = null;
         stopDashboardTimers();
         if (locationManager != null && locationListener != null) {
             try {

@@ -3,6 +3,7 @@ package com.sensel.driverapp;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import android.view.MenuItem;
@@ -88,6 +89,15 @@ public class Driver_Manual_List extends AppCompatActivity {
               getApplicationContext().startActivity(i);
             }
             });
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                ActivityLog("Driver_Manual_End");
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
     }
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -117,12 +127,5 @@ public class Driver_Manual_List extends AppCompatActivity {
             }
         };
         activityThread.start();
-    }
-
-    @Override
-    public void onBackPressed() {
-        ActivityLog("Driver_Manual_End");
-        super.onBackPressed();
-
     }
 }

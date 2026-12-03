@@ -3,6 +3,7 @@ package com.sensel.driverapp;
 import android.app.ProgressDialog;
 import android.os.Build;
 import android.os.Bundle;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.util.Log;
@@ -72,6 +73,13 @@ public class Driver_Manual extends AppCompatActivity {
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setHomeButtonEnabled(true);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
+            }
+        });
     }
 
     @Override
@@ -88,22 +96,41 @@ public class Driver_Manual extends AppCompatActivity {
         // as you specify a parent activity in AndroidManifest.xml.
         switch (item.getItemId()) {
             case android.R.id.home:
-                myWebView.loadUrl("about:blank");
                 this.finish();
                 return true;
         }
         return super.onOptionsItemSelected(item);
     }
+
     @Override
-    public void onBackPressed()
-    {
-       myWebView.loadUrl("about:blank");
-       this.finish();
+    protected void onDestroy() {
+        cleanupWebView();
+        super.onDestroy();
     }
+
     @Override
     public void finish() {
+        cleanupWebView();
         ViewGroup view = (ViewGroup) getWindow().getDecorView();
         view.removeAllViews();
         super.finish();
+    }
+
+    private void cleanupWebView() {
+        if (myWebView != null) {
+            try {
+                myWebView.onPause();
+                myWebView.stopLoading();
+                myWebView.loadUrl("about:blank");
+                myWebView.clearHistory();
+                if (myWebView.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) myWebView.getParent()).removeView(myWebView);
+                }
+                myWebView.removeAllViews();
+                myWebView.destroy();
+            } catch (Exception ignored) {
+            }
+            myWebView = null;
+        }
     }
 }
