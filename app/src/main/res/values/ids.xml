@@ -3,4 +3,6 @@
     <item name="index_tag" type="id" />
     <item name="required_tag" type="id" />
     <item name="description_tag" type="id" />
+    <item name="tag_edge_to_edge_applied" type="id" />
+    <item name="edge_to_edge_status_bar_bg" type="id" />
 </resources>

@@ -285,6 +285,7 @@ public class ParkingSpotSelect extends AppCompatActivity {
 
         bottomSheetDialog = new BottomSheetDialog(v.getContext());
         bottomSheetDialog.setContentView(R.layout.bottom_sheet_route_show);
+        EdgeToEdgeHelper.applyToBottomSheet(bottomSheetDialog);
 
         bottomSheetDialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         bottomSheetDialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -346,6 +347,7 @@ public class ParkingSpotSelect extends AppCompatActivity {
 
         bottomSheetDialog = new BottomSheetDialog(v.getContext());
         bottomSheetDialog.setContentView(R.layout.bottom_sheet_parkinglist);
+        EdgeToEdgeHelper.applyToBottomSheet(bottomSheetDialog);
 
         RecyclerView recyclerView = (RecyclerView) bottomSheetDialog.findViewById(R.id.recyclerView_parkingspot);
         recyclerView.setLayoutManager(new LinearLayoutManager(activity.getApplicationContext()));

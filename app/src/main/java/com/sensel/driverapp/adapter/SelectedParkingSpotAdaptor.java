@@ -136,6 +136,7 @@ public class SelectedParkingSpotAdaptor extends RecyclerView.Adapter<SelectedPar
                 public void onClick(View v) {
                     bottomSheetDialog = new BottomSheetDialog(v.getContext());
                     bottomSheetDialog.setContentView(R.layout.bottomsheet_mapview);
+                    com.sensel.driverapp.EdgeToEdgeHelper.applyToBottomSheet(bottomSheetDialog);
                     WebView webView = bottomSheetDialog.findViewById(R.id.mapwebview);
                     Button closebutton = bottomSheetDialog.findViewById(R.id.close);
                     TextView parkingspot = bottomSheetDialog.findViewById(R.id.parkingname);

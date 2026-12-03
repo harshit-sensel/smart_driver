@@ -76,6 +76,7 @@ public class ParkingSpotAdaptor extends RecyclerView.Adapter<ParkingSpotAdaptor.
                     LatLan = parkingSpotsArrayList.get(getAdapterPosition()).getLatlan()+"##"+parkingSpotsArrayList.get(getAdapterPosition()).getSpotName();
                     bottomSheetDialog = new BottomSheetDialog(v.getContext());
                     bottomSheetDialog.setContentView(R.layout.bottomsheet_mapview);
+                    com.sensel.driverapp.EdgeToEdgeHelper.applyToBottomSheet(bottomSheetDialog);
                     WebView webView = bottomSheetDialog.findViewById(R.id.mapwebview);
                     Button closebutton = bottomSheetDialog.findViewById(R.id.close);
                     TextView parkingspot = bottomSheetDialog.findViewById(R.id.parkingname);
