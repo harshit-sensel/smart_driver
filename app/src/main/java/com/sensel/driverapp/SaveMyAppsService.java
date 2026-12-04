@@ -126,6 +126,7 @@ public class SaveMyAppsService extends android.app.Service
             }
             LockScreenActivity.deviceid=deviceid;
         }
+        GPSTracker.startBackgroundTracking(getApplicationContext());
         scheduleMethod();
         pref = getApplicationContext().getSharedPreferences("totaljrm", MODE_PRIVATE);
 
@@ -425,7 +426,8 @@ public class SaveMyAppsService extends android.app.Service
             public void run() {
                 LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
                 if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) && Gridmenu.points!=null && Gridmenu.points.length == 8 && !Gridmenu.points[7].contains("NA")) {
-                    float phoneSpeed = GPSTracker.currentSpeed;
+                    GPSTracker.startBackgroundTracking(context != null ? context : getApplicationContext());
+                    float phoneSpeed = GPSTracker.getEffectiveSpeed();
                     if (phoneSpeed <= 0 && LockScreenActivity.speed > 0 && LockScreenActivity.speed != 100000) {
                         phoneSpeed = LockScreenActivity.speed;
                     }
@@ -703,6 +705,7 @@ public class SaveMyAppsService extends android.app.Service
     public void onDestroy()
     {
         super.onDestroy();
+        GPSTracker.stopBackgroundTracking();
         stopForeground(true);
         Toast.makeText(this, "Service Stopped ...", Toast.LENGTH_SHORT).show();
     }
