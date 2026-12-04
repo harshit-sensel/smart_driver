@@ -100,9 +100,6 @@ public class LockScreenActivity extends Activity {
     boolean nightaudio = true;
     boolean blinkstatus = false;
     private static final int MY_PERMISSIONS_REQUEST = 99;
-    private static final int MY_PERMISSIONS_REQUEST_STORAGE = 101;
-
-    private static final int MY_PERMISSIONS_REQUEST_CAMERA = 102;
     public static boolean flag = false;
     public static boolean isdashboard = false;
     private TextView vehicle;
@@ -388,123 +385,41 @@ public class LockScreenActivity extends Activity {
                             @TargetApi(Build.VERSION_CODES.LOLLIPOP)
                             @Override
                             public void run() {
-                                if (Build.VERSION.SDK_INT <= 32) {
-                                    if (ContextCompat.checkSelfPermission(LockScreenActivity.this,
-                                            Manifest.permission.CAMERA)
-                                            != PackageManager.PERMISSION_GRANTED) {
-
-                                        ActivityCompat.requestPermissions(LockScreenActivity.this,
-                                                new String[]{Manifest.permission.CAMERA},
-                                                MY_PERMISSIONS_REQUEST_CAMERA);
-                                    } else if (ContextCompat.checkSelfPermission(LockScreenActivity.this,
-                                            Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                                            != PackageManager.PERMISSION_GRANTED) {
-                                        ActivityCompat.requestPermissions(LockScreenActivity.this,
-                                                new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
-                                                MY_PERMISSIONS_REQUEST_STORAGE);
-                                    } else if (ContextCompat.checkSelfPermission(LockScreenActivity.this,
-                                            Manifest.permission.READ_EXTERNAL_STORAGE)
-                                            != PackageManager.PERMISSION_GRANTED) {
-                                        ActivityCompat.requestPermissions(LockScreenActivity.this,
-                                                new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
-                                                MY_PERMISSIONS_REQUEST_STORAGE);
-                                    } else {
-                                        if (Gridmenu.points != null && Gridmenu.points.length == 8 && !Gridmenu.points[7].contains("NA")) {
-                                            long lastaudiodownloaded = pref.getLong("lastaudiodownloaded", 0);
-                                            if ((int) ((System.currentTimeMillis() - lastaudiodownloaded) / (60 * 60 * 1000)) >= 1) {
-                                                Thread languageThread = new Thread() {
-                                                    @Override
-                                                    public void run() {
-                                                        try {
-                                                            int waited = 0;
-                                                            while (waited < 500) {
-                                                                sleep(100);
-                                                                waited += 100;
-                                                                if (waited == 100) {
-                                                                    WebserviceCall webserviceCall = new WebserviceCall();
-                                                                    String result = webserviceCall.GetDriver_Language(deviceid);
-                                                                    if ((!result.contains("Exception")) && result.length() > 2) {
-                                                                        if (language != result) {
-                                                                            language = result;
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        } catch (InterruptedException e) {
-                                                            // do nothing
-                                                        }
-                                                    }
-
-                                                };
-                                                languageThread.start();
-                                                new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_continuous_driving_voice.mp3");
-                                                new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_slowdown_voice.mp3");
-                                                new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_max_driving_voice.mp3");
-                                                new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_night_driving_voice.mp3");
-                                                SharedPreferences.Editor editor = pref.edit();
-                                                editor.putLong("lastaudiodownloaded", System.currentTimeMillis());
-                                                editor.apply();
-                                            }
-                                        }
-                                    }
-                                }
-
-                                /*else if (Build.VERSION.SDK_INT >= 32)
-                                {
-                                    if(ContextCompat.checkSelfPermission(LockScreenActivity.this,
-                                        Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                                        != PackageManager.PERMISSION_GRANTED) {
-
-                                    ActivityCompat.requestPermissions(LockScreenActivity.this,
-                                            new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
-                                            MY_PERMISSIONS_REQUEST_STORAGE);
-                                }
-                                    if(ContextCompat.checkSelfPermission(LockScreenActivity.this,
-                                            Manifest.permission.READ_MEDIA_IMAGES)
-                                            != PackageManager.PERMISSION_GRANTED) {
-
-                                        ActivityCompat.requestPermissions(LockScreenActivity.this,
-                                                new String[]{Manifest.permission.READ_MEDIA_IMAGES},
-                                                MY_PERMISSIONS_REQUEST_STORAGE);
-                                    }
-                                }*/
-                                else {
-                                    if (Gridmenu.points != null && Gridmenu.points.length == 8 && !Gridmenu.points[7].contains("NA")) {
-                                        long lastaudiodownloaded = pref.getLong("lastaudiodownloaded", 0);
-                                        if ((int) ((System.currentTimeMillis() - lastaudiodownloaded) / (60 * 60 * 1000)) >= 1) {
-                                            Thread languageThread = new Thread() {
-                                                @Override
-                                                public void run() {
-                                                    try {
-                                                        int waited = 0;
-                                                        while (waited < 500) {
-                                                            sleep(100);
-                                                            waited += 100;
-                                                            if (waited == 100) {
-                                                                WebserviceCall webserviceCall = new WebserviceCall();
-                                                                String result = webserviceCall.GetDriver_Language(deviceid);
-                                                                if ((!result.contains("Exception")) && result.length() > 2) {
-                                                                    if (language != result) {
-                                                                        language = result;
-                                                                    }
+                                if (Gridmenu.points != null && Gridmenu.points.length == 8 && !Gridmenu.points[7].contains("NA")) {
+                                    long lastaudiodownloaded = pref.getLong("lastaudiodownloaded", 0);
+                                    if ((int) ((System.currentTimeMillis() - lastaudiodownloaded) / (60 * 60 * 1000)) >= 1) {
+                                        Thread languageThread = new Thread() {
+                                            @Override
+                                            public void run() {
+                                                try {
+                                                    int waited = 0;
+                                                    while (waited < 500) {
+                                                        sleep(100);
+                                                        waited += 100;
+                                                        if (waited == 100) {
+                                                            WebserviceCall webserviceCall = new WebserviceCall();
+                                                            String result = webserviceCall.GetDriver_Language(deviceid);
+                                                            if ((!result.contains("Exception")) && result.length() > 2) {
+                                                                if (language != result) {
+                                                                    language = result;
                                                                 }
                                                             }
                                                         }
-                                                    } catch (InterruptedException e) {
-                                                        // do nothing
                                                     }
+                                                } catch (InterruptedException e) {
+                                                    // do nothing
                                                 }
+                                            }
 
-                                            };
-                                            languageThread.start();
-                                            new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_continuous_driving_voice.mp3");
-                                            new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_slowdown_voice.mp3");
-                                            new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_max_driving_voice.mp3");
-                                            new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_night_driving_voice.mp3");
-                                            SharedPreferences.Editor editor = pref.edit();
-                                            editor.putLong("lastaudiodownloaded", System.currentTimeMillis());
-                                            editor.apply();
-                                        }
+                                        };
+                                        languageThread.start();
+                                        new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_continuous_driving_voice.mp3");
+                                        new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_slowdown_voice.mp3");
+                                        new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_max_driving_voice.mp3");
+                                        new DownloadFileFromURL(LockScreenActivity.this).execute(Config.DOMAINURL1 + "/Uploads/TotalGasAudioFiles/" + language + "_night_driving_voice.mp3");
+                                        SharedPreferences.Editor editor = pref.edit();
+                                        editor.putLong("lastaudiodownloaded", System.currentTimeMillis());
+                                        editor.apply();
                                     }
                                 }
                             }
@@ -1148,32 +1063,6 @@ public class LockScreenActivity extends Activity {
                         }
                     });
                     ad.show();
-                }
-                return;
-            }
-            case MY_PERMISSIONS_REQUEST_STORAGE: {
-                if (grantResults.length > 0
-                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-
-                } else
-                {
-
-                    final AlertDialog ad = new AlertDialog.Builder(this).create();
-                    ad.setTitle("Permission Need");
-                    ad.setMessage("STORAGE permission is mandatory to run app.");
-                    ad.setButton(DialogInterface.BUTTON_POSITIVE, "OK", new DialogInterface.OnClickListener() {
-                        public void onClick(DialogInterface dialog, int which) {
-                            dialog.dismiss();
-                            if (audioRefreshRate > 0) {
-                                if (futureTaskForAudio != null) {
-                                    futureTaskForAudio.cancel(true);
-                                }
-                                futureTaskForAudio = scheduledExecutorServiceForAudio.scheduleAtFixedRate(taskForAudio, 0, audioRefreshRate, TimeUnit.SECONDS);
-                            }
-                        }
-                    });
-                    ad.show();
-
                 }
                 return;
             }
