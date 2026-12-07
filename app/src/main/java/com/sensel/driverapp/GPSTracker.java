@@ -246,7 +246,7 @@ public class GPSTracker extends Service implements LocationListener {
             }
             lastLocation = loc;
             LATLONG = loc.getLatitude() + "," + loc.getLongitude();
-            Log.e("lat", LATLONG);
+            Log.e("lat", LATLONG + " [" + loc.getProvider() + "]");
             return;
         }
 
@@ -272,7 +272,7 @@ public class GPSTracker extends Service implements LocationListener {
         prevGpsLocation = loc;
         lastLocation = loc;
         LATLONG = loc.getLatitude() + "," + loc.getLongitude();
-        Log.e("lat", LATLONG);
+        Log.e("lat", LATLONG + " [" + loc.getProvider() + "]");
     }
 
     /**
