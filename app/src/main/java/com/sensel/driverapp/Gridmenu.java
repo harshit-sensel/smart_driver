@@ -220,6 +220,7 @@ public class Gridmenu extends AppCompatActivity {
 
         Log.e("device", device_id);
         syncDriverLanguage();
+        restoreCachedPointsIfNeeded(getApplicationContext());
         //check locate vehicle option for emergency vehicle drivers
         if (points != null) {
             if (points.length == 8) {
@@ -791,5 +792,56 @@ public class Gridmenu extends AppCompatActivity {
                 .setOnlyAlertOnce(true)
                 .build();
         notificationManager.notify(1, notification);
+    }
+
+    private static SharedPreferences getMyDriverPreferences(Context context) {
+        if (context == null) {
+            return null;
+        }
+        Context appContext = context.getApplicationContext();
+        return (appContext != null ? appContext : context).getSharedPreferences("MyDriver", MODE_PRIVATE);
+    }
+
+    private static boolean isValidIncentivesResponse(String value) {
+        if (value == null) {
+            return false;
+        }
+        String trimmed = value.trim();
+        return !trimmed.isEmpty() && !trimmed.contains("Exception");
+    }
+
+    private static String[] parsePoints(String driverIncentives) {
+        return driverIncentives.replace("\"", " ").split(",");
+    }
+
+    /**
+     * Parses driver incentives into {@link #points} and caches valid server responses in MyDriver preferences.
+     */
+    public static void setAndCachePoints(Context context, String driverIncentives) {
+        if (driverIncentives == null) {
+            return;
+        }
+        points = parsePoints(driverIncentives);
+        SharedPreferences pref = isValidIncentivesResponse(driverIncentives) ? getMyDriverPreferences(context) : null;
+        if (pref != null) {
+            pref.edit().putString("driver_incentives", driverIncentives).apply();
+        }
+    }
+
+    /**
+     * Restores {@link #points} from MyDriver preferences if null after a process kill/restart.
+     */
+    public static void restoreCachedPointsIfNeeded(Context context) {
+        if (points != null) {
+            return;
+        }
+        SharedPreferences pref = getMyDriverPreferences(context);
+        if (pref == null) {
+            return;
+        }
+        String cached = pref.getString("driver_incentives", null);
+        if (isValidIncentivesResponse(cached)) {
+            points = parsePoints(cached);
+        }
     }
 }

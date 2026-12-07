@@ -126,6 +126,7 @@ public class SaveMyAppsService extends android.app.Service
             }
             LockScreenActivity.deviceid=deviceid;
         }
+        Gridmenu.restoreCachedPointsIfNeeded(getApplicationContext());
         GPSTracker.startBackgroundTracking(getApplicationContext());
         scheduleMethod();
         pref = getApplicationContext().getSharedPreferences("totaljrm", MODE_PRIVATE);

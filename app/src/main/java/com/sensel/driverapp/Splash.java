@@ -352,13 +352,13 @@ public class Splash extends Activity {
                                 editor.putString("birthday", "true");
                             editor.apply();
                             String driver_incentives = webserviceCall.GetDriver_Incentives(deviceid);
-                            Gridmenu.points = driver_incentives.replace("\"", " ").split(",");
+                            Gridmenu.setAndCachePoints(getApplicationContext(), driver_incentives);
                             Transporter_Incentive.result = webserviceCall.GetTransporter_Incentives(deviceid);
                             Best_Driver.result = webserviceCall.BestDriver_Incentives(deviceid);
                         }
                     } else {
                         String driver_incentives = webserviceCall.GetDriver_Incentives(deviceid);
-                        Gridmenu.points = driver_incentives.replace("\"", " ").split(",");
+                        Gridmenu.setAndCachePoints(getApplicationContext(), driver_incentives);
                         Transporter_Incentive.result = webserviceCall.GetTransporter_Incentives(deviceid);
                         Best_Driver.result = webserviceCall.BestDriver_Incentives(deviceid);
                     }
@@ -487,7 +487,7 @@ public class Splash extends Activity {
                         if (waited == 100) {
                             WebserviceCall webserviceCall = new WebserviceCall();
                             String driver_incentives = webserviceCall.GetDriver_Incentives(device_id);
-                            Gridmenu.points = driver_incentives.replace("\"", " ").split(",");
+                            Gridmenu.setAndCachePoints(getApplicationContext(), driver_incentives);
                             Transporter_Incentive.result = webserviceCall.GetTransporter_Incentives(device_id);
                             Best_Driver.result = webserviceCall.BestDriver_Incentives(device_id);
                             waited = 600;
