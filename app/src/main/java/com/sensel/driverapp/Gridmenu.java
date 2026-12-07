@@ -6,8 +6,12 @@ import static android.app.PendingIntent.FLAG_MUTABLE;
 import android.Manifest;
 import android.annotation.TargetApi;
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.AlarmManager;
 import android.app.AlertDialog;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.ProgressDialog;
 import android.app.usage.UsageStats;
@@ -39,6 +43,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -252,10 +257,18 @@ public class Gridmenu extends AppCompatActivity {
         service.setRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), 10000, pendingIntent1);
 
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                startForegroundService(new Intent(this, SaveMyAppsService.class));
+            if (!isMyServiceRunning(SaveMyAppsService.class)) {
+                Log.d("Gridmenu", "SaveMyAppsService not running, starting service");
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    startForegroundService(new Intent(this, SaveMyAppsService.class));
+                } else {
+                    startService(new Intent(this, SaveMyAppsService.class));
+                }
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Log.d("Gridmenu", "SaveMyAppsService already running, refreshing notification");
+                refreshServiceNotification();
             } else {
-                startService(new Intent(this, SaveMyAppsService.class));
+                Log.d("Gridmenu", "SaveMyAppsService already running");
             }
         } catch (Exception e) {
             Log.e("Gridmenu", "Error starting service: " + e.getMessage());
@@ -733,5 +746,50 @@ public class Gridmenu extends AppCompatActivity {
             }
         };
         background.start();
+    }
+
+    /**
+     * Checks whether the given service class is currently running for this app.
+     */
+    private boolean isMyServiceRunning(Class<?> serviceClass) {
+        ActivityManager manager = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+        if (manager == null) {
+            return false;
+        }
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (serviceClass.getName().equals(service.service.getClassName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Ensures the persistent foreground notification is shown when the service is already alive.
+     */
+    private void refreshServiceNotification() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return;
+        }
+        NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        if (notificationManager == null) {
+            return;
+        }
+        String channelId = "saveapp";
+        NotificationChannel channel = new NotificationChannel(
+                channelId,
+                "Service notification",
+                NotificationManager.IMPORTANCE_DEFAULT
+        );
+        notificationManager.createNotificationChannel(channel);
+
+        Notification notification = new NotificationCompat.Builder(this, channelId)
+                .setSmallIcon(R.mipmap.icon)
+                .setContentTitle("Smart Driver Service")
+                .setContentText("Service running in the background")
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .build();
+        notificationManager.notify(1, notification);
     }
 }
