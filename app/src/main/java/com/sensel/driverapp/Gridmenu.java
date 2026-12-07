@@ -825,6 +825,7 @@ public class Gridmenu extends AppCompatActivity {
         SharedPreferences pref = isValidIncentivesResponse(driverIncentives) ? getMyDriverPreferences(context) : null;
         if (pref != null) {
             pref.edit().putString("driver_incentives", driverIncentives).apply();
+            Log.d("Gridmenu", "Cached driver_incentives (points.length=" + points.length + ")");
         }
     }
 
@@ -842,6 +843,7 @@ public class Gridmenu extends AppCompatActivity {
         String cached = pref.getString("driver_incentives", null);
         if (isValidIncentivesResponse(cached)) {
             points = parsePoints(cached);
+            Log.d("Gridmenu", "Restored points from SharedPreferences (points.length=" + points.length + ")");
         }
     }
 }
